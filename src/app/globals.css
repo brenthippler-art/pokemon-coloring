@@ -12,10 +12,24 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@theme {
+  --color-brand-yellow: #ffcc00;
+  --color-brand-blue: #3b4cca;
+  --color-brand-navy: #2a3a8a;
+  --color-brand-red: #ff0000;
+}
+
 body {
-  background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background-color: #dfe5ff;
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(255, 204, 0, 0.55), transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.85) 2px, transparent 2.5px),
+    linear-gradient(180deg, #9fb0f5 0%, #dfe5ff 55%, #ffffff 100%);
+  background-size: 100% 100%, 26px 26px, 100% 100%;
+  background-attachment: fixed;
 }
 
 @page {
@@ -39,4 +53,15 @@ body {
   nextjs-portal {
     display: none !important;
   }
+}
+
+.site-title {
+  font-family: var(--font-luckiest-guy), "Arial Black", sans-serif;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  -webkit-text-stroke: 8px #3b4cca;
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 #2a3a8a;
 }

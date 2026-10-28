@@ -30,7 +30,7 @@ export default async function PokemonPage({ params }: Props) {
     <main className="mx-auto max-w-5xl px-4 py-8 print:max-w-none print:p-0">
       <Link
         href="/"
-        className="inline-block rounded-full bg-slate-100 px-5 py-2 text-lg font-semibold text-slate-800 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 print:hidden"
+        className="inline-block rounded-full bg-white px-5 py-2 text-lg font-semibold text-brand-navy shadow-sm hover:bg-brand-yellow/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow print:hidden"
       >
         ← Pick another Pokémon
       </Link>

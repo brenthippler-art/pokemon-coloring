@@ -16,10 +16,17 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 function normalize(text: string): string {
-  return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
-export default function PokemonPicker({ pokemon }: { pokemon: PokemonEntry[] }) {
+export default function PokemonPicker({
+  pokemon,
+}: {
+  pokemon: PokemonEntry[];
+}) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
 
@@ -48,10 +55,14 @@ export default function PokemonPicker({ pokemon }: { pokemon: PokemonEntry[] }) 
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Try Pikachu or 25"
         autoComplete="off"
-        className="mt-2 w-full rounded-2xl border-2 border-slate-300 bg-white px-5 py-4 text-xl focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-200"
+        className="mt-2 w-full rounded-2xl border-2 border-brand-blue/40 bg-white px-5 py-4 text-xl focus:border-brand-blue focus:outline-none focus:ring-4 focus:ring-brand-yellow"
       />
 
-      <div role="group" aria-label="Filter by form" className="mt-4 flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filter by form"
+        className="mt-4 flex flex-wrap gap-2"
+      >
         {FILTERS.map((f) => {
           const isActive = filter === f.value;
           return (
@@ -60,10 +71,10 @@ export default function PokemonPicker({ pokemon }: { pokemon: PokemonEntry[] }) 
               type="button"
               aria-pressed={isActive}
               onClick={() => setFilter(f.value)}
-              className={`rounded-full px-5 py-2 text-lg font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 ${
+              className={`rounded-full px-5 py-2 text-lg font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow ${
                 isActive
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-100 text-slate-800 hover:bg-slate-200"
+                  ? "bg-brand-blue text-white shadow-md"
+                  : "bg-white text-brand-navy shadow-sm hover:bg-brand-yellow/30"
               }`}
             >
               {f.label}
@@ -77,7 +88,9 @@ export default function PokemonPicker({ pokemon }: { pokemon: PokemonEntry[] }) 
       </p>
 
       {results.length === 0 ? (
-        <p className="mt-8 text-center text-xl">No Pokémon match that. Try another name!</p>
+        <p className="mt-8 text-center text-xl">
+          No Pokémon match that. Try another name!
+        </p>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {results.map((p) => (

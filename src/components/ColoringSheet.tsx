@@ -64,7 +64,7 @@ export default function ColoringSheet({ imageUrl, pokemonName }: Props) {
             <button
               type="button"
               onClick={handleRetry}
-              className="mt-4 rounded-full bg-blue-600 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
+              className="mt-4 rounded-full bg-brand-blue px-6 py-3 text-lg font-semibold text-white hover:bg-brand-navy focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow"
             >
               Try again
             </button>
@@ -92,7 +92,7 @@ export default function ColoringSheet({ imageUrl, pokemonName }: Props) {
               title: `${pokemonName} coloring page`,
             });
           }}
-          className="mt-4 w-full rounded-full bg-green-600 px-6 py-4 text-2xl font-bold text-white hover:bg-green-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-300 print:hidden"
+          className="mt-4 w-full rounded-full bg-brand-red px-6 py-4 text-2xl font-bold text-white shadow-md hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow print:hidden"
         >
           🖨️ Print my coloring page
         </button>
