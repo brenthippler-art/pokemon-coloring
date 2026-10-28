@@ -91,6 +91,7 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
               colorGuideUrl: imageUrl,
               lineArtUrl,
               title: `${pokemonName} coloring page`,
+              name: pokemonName,
               types,
             });
           }}

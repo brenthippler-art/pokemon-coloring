@@ -1,8 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PokemonEntry } from "@/lib/types";
+import TypeBadges from "./TypeBadges";
 
-export default function PokemonCard({ pokemon }: { pokemon: PokemonEntry }) {
+type Props = {
+  pokemon: PokemonEntry;
+  eager?: boolean;
+};
+
+export default function PokemonCard({ pokemon, eager = false }: Props) {
   return (
     <Link
       href={`/pokemon/${pokemon.id}`}
@@ -14,6 +20,7 @@ export default function PokemonCard({ pokemon }: { pokemon: PokemonEntry }) {
         width={160}
         height={160}
         sizes="160px"
+        loading={eager ? "eager" : "lazy"}
         className="h-32 w-32 object-contain sm:h-40 sm:w-40"
       />
       <span className="mt-2 text-sm text-slate-500">
@@ -23,6 +30,7 @@ export default function PokemonCard({ pokemon }: { pokemon: PokemonEntry }) {
       {pokemon.formLabel && (
         <span className="text-sm font-medium text-brand-blue">{pokemon.formLabel}</span>
       )}
+      <TypeBadges types={pokemon.types} size="sm" className="mt-auto justify-center pt-2" />
     </Link>
   );
 }

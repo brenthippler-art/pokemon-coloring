@@ -9,8 +9,11 @@ type PrintSheetOptions = {
   colorGuideUrl: string;
   lineArtUrl: string;
   title: string;
+  name: string;
   types: string[];
 };
+
+const NAME_FONT = "Luckiest Guy";
 
 function escapeHtml(text: string): string {
   return text
@@ -20,7 +23,7 @@ function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
-export function printSheet({ colorGuideUrl, lineArtUrl, title, types }: PrintSheetOptions) {
+export function printSheet({ colorGuideUrl, lineArtUrl, title, name, types }: PrintSheetOptions) {
   const typeBadges = types
     .map((type) => {
       const background = TYPE_COLORS[type] ?? FALLBACK_TYPE_COLOR;
@@ -34,6 +37,7 @@ export function printSheet({ colorGuideUrl, lineArtUrl, title, types }: PrintShe
   <head>
     <meta charset="utf-8" />
     <title>${escapeHtml(title)}</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=block" />
     <style>
       @page {
         size: letter portrait;
@@ -57,9 +61,20 @@ export function printSheet({ colorGuideUrl, lineArtUrl, title, types }: PrintShe
         align-items: center;
         overflow: hidden;
       }
+      .name {
+        margin: 0 0 0.15in;
+        font-family: "${NAME_FONT}", "Arial Black", sans-serif;
+        font-size: 40pt;
+        font-weight: normal;
+        line-height: 1.1;
+        letter-spacing: 0.04em;
+        text-align: center;
+        color: white;
+        -webkit-text-stroke: 2.5px black;
+      }
       .guide {
-        width: 2.25in;
-        height: 2.25in;
+        width: 2in;
+        height: 2in;
         object-fit: contain;
       }
       .types {
@@ -85,6 +100,7 @@ export function printSheet({ colorGuideUrl, lineArtUrl, title, types }: PrintShe
   </head>
   <body>
     <div class="sheet">
+      <h1 class="name">${escapeHtml(name)}</h1>
       <img class="guide" src="${escapeHtml(colorGuideUrl)}" alt="" />
       <div class="types">${typeBadges}</div>
       <img class="art" src="${escapeHtml(lineArtUrl)}" alt="" />
@@ -101,9 +117,15 @@ export function printSheet({ colorGuideUrl, lineArtUrl, title, types }: PrintShe
   iframe.style.height = "0";
   iframe.style.border = "0";
 
-  iframe.onload = () => {
+  iframe.onload = async () => {
     const frameWindow = iframe.contentWindow;
     if (!frameWindow) return;
+
+    try {
+      await frameWindow.document.fonts.load(`40pt "${NAME_FONT}"`);
+    } catch {
+      // If the font can't load (offline), print with the fallback font.
+    }
 
     frameWindow.onafterprint = () => iframe.remove();
     frameWindow.focus();
