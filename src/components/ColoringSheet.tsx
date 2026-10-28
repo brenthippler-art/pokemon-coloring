@@ -44,9 +44,9 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
 
   return (
     <div>
-      <div className="flex aspect-[8.5/11] w-full items-center justify-center rounded-3xl border-2 border-slate-200 bg-white p-6 print:block print:aspect-auto print:rounded-none print:border-0 print:p-0">
+      <div className="flex aspect-[8.5/11] w-full items-center justify-center rounded-3xl border-2 border-slate-200 bg-white p-6">
         {status === "loading" && (
-          <div role="status" className="text-center print:hidden">
+          <div role="status" className="text-center">
             <div
               aria-hidden="true"
               className="mx-auto h-16 w-16 animate-spin rounded-full border-8 border-slate-200 border-t-blue-600 motion-reduce:animate-none"
@@ -58,7 +58,7 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
         )}
 
         {status === "error" && (
-          <div role="alert" className="text-center print:hidden">
+          <div role="alert" className="text-center">
             <p className="text-xl font-semibold">
               Couldn't draw that one. Try again!
             </p>
@@ -77,7 +77,7 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
           <img
             src={lineArtUrl}
             alt={`Coloring page of ${pokemonName}`}
-            className="max-h-full max-w-full object-contain print:mx-auto print:block print:h-auto print:max-h-[7in] print:w-[7in] print:max-w-full"
+            className="max-h-full max-w-full object-contain"
           />
         )}
       </div>
@@ -94,7 +94,7 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
               types,
             });
           }}
-          className="mt-4 w-full rounded-full bg-brand-red px-6 py-4 text-2xl font-bold text-white shadow-md hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow print:hidden"
+          className="mt-4 w-full rounded-full bg-brand-red px-6 py-4 text-2xl font-bold text-white shadow-md hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow"
         >
           🖨️ Print my coloring page
         </button>

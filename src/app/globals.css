@@ -32,29 +32,6 @@ body {
   background-attachment: fixed;
 }
 
-@page {
-  size: letter portrait;
-  margin: 0;
-}
-
-@media print {
-  html,
-  body {
-    background: white;
-    margin: 0;
-    padding: 0;
-    height: auto;
-  }
-
-  body {
-    padding: 0.5in;
-  }
-
-  nextjs-portal {
-    display: none !important;
-  }
-}
-
 .site-title {
   font-family: var(--font-luckiest-guy), "Arial Black", sans-serif;
   font-size: clamp(2.5rem, 8vw, 4.5rem);

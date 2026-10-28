@@ -32,3 +32,5 @@ export function readableTextColor(hex: string): string {
   const brightness = (r * 299 + g * 587 + b * 114) / 1000;
   return brightness > 150 ? "#1f2937" : "#ffffff";
 }
+
+export const ALL_TYPES = Object.keys(TYPE_COLORS);

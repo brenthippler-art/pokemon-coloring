@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { FormCategory, PokemonEntry } from "@/lib/types";
 import PokemonCard from "./PokemonCard";
+import { useRouter } from "next/navigation";
 
 type Filter = FormCategory | "all";
 
@@ -29,6 +30,7 @@ export default function PokemonPicker({
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  const router = useRouter();
 
   const results = useMemo(() => {
     const q = normalize(query.trim());
@@ -42,6 +44,12 @@ export default function PokemonPicker({
       return searchable.includes(q);
     });
   }, [pokemon, query, filter]);
+
+  function handleSurprise() {
+    if (results.length === 0) return;
+    const pick = results[Math.floor(Math.random() * results.length)];
+    router.push(`/pokemon/${pick.id}`);
+  }
 
   return (
     <section className="mt-8">
@@ -82,6 +90,15 @@ export default function PokemonPicker({
           );
         })}
       </div>
+
+      <button
+        type="button"
+        onClick={handleSurprise}
+        disabled={results.length === 0}
+        className="mt-4 rounded-full bg-brand-yellow px-6 py-3 text-xl font-bold text-brand-navy shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-blue disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+      >
+        <span aria-hidden="true">🎲 </span>Surprise me!
+      </button>
 
       <p className="mt-4 text-slate-600" aria-live="polite">
         {results.length} Pokémon found
