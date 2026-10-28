@@ -9,9 +9,10 @@ type Status = "loading" | "ready" | "error";
 type Props = {
   imageUrl: string;
   pokemonName: string;
+  types: string[];
 };
 
-export default function ColoringSheet({ imageUrl, pokemonName }: Props) {
+export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
   const [status, setStatus] = useState<Status>("loading");
   const [lineArtUrl, setLineArtUrl] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -90,6 +91,7 @@ export default function ColoringSheet({ imageUrl, pokemonName }: Props) {
               colorGuideUrl: imageUrl,
               lineArtUrl,
               title: `${pokemonName} coloring page`,
+              types,
             });
           }}
           className="mt-4 w-full rounded-full bg-brand-red px-6 py-4 text-2xl font-bold text-white shadow-md hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow print:hidden"

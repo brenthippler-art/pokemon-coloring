@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ColoringSheet from "@/components/ColoringSheet";
 import { fullName } from "@/lib/format";
 import { getPokemonById } from "@/lib/pokemon";
+import TypeBadges from "@/components/TypeBadges";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -36,9 +37,12 @@ export default async function PokemonPage({ params }: Props) {
       </Link>
 
       <h1 className="mt-4 text-3xl font-extrabold print:hidden">{name}</h1>
+      <div className="mt-3">
+        <TypeBadges types={pokemon.types} />
+      </div>
 
       <div className="mt-6 grid gap-8 md:grid-cols-[1fr_2fr] print:mt-0 print:block">
-                <aside className="print:mb-[0.25in]">
+        <aside className="print:mb-[0.25in]">
           <h2 className="text-lg font-semibold print:hidden">Color guide</h2>
           <Image
             src={pokemon.imageUrl}
@@ -50,7 +54,7 @@ export default async function PokemonPage({ params }: Props) {
           />
         </aside>
 
-        <ColoringSheet imageUrl={pokemon.imageUrl} pokemonName={name} />
+        <ColoringSheet imageUrl={pokemon.imageUrl} pokemonName={name} types={pokemon.types} />
       </div>
     </main>
   );
