@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Luckiest_Guy } from "next/font/google";
 import "./globals.css";
 
@@ -21,6 +21,15 @@ const luckiestGuy = Luckiest_Guy({
 export const metadata: Metadata = {
   title: "Pokémon Coloring Pages",
   description: "Pick a Pokémon and print a coloring page.",
+  appleWebApp: {
+    capable: true,
+    title: "Coloring",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#3b4cca",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
