@@ -20,11 +20,23 @@ body {
 
 @page {
   size: letter portrait;
-  margin: 0.5in;
+  margin: 0;
 }
 
 @media print {
+  html,
   body {
     background: white;
+    margin: 0;
+    padding: 0;
+    height: auto;
+  }
+
+  body {
+    padding: 0.5in;
+  }
+
+  nextjs-portal {
+    display: none !important;
   }
 }

@@ -1,54 +1,44 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { loadImage, makeLineArt } from "@/lib/lineArt";
+import { printSheet } from "@/lib/printSheet";
 
 type Status = "loading" | "ready" | "error";
 
 type Props = {
-  pokemonId: number;
+  imageUrl: string;
   pokemonName: string;
 };
 
-export default function ColoringSheet({ pokemonId, pokemonName }: Props) {
+export default function ColoringSheet({ imageUrl, pokemonName }: Props) {
   const [status, setStatus] = useState<Status>("loading");
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState("");
-  const hasStarted = useRef(false);
-
-  const generate = useCallback(async () => {
-    try {
-      const res = await fetch("/api/coloring-page", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: pokemonId }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok || !data.url) {
-        throw new Error(data.error ?? "Something went wrong. Try again!");
-      }
-
-      setImageUrl(data.url);
-      setStatus("ready");
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error ? error.message : "Something went wrong. Try again!"
-      );
-      setStatus("error");
-    }
-  }, [pokemonId]);
+  const [lineArtUrl, setLineArtUrl] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    if (hasStarted.current) return;
-    hasStarted.current = true;
-    generate();
-  }, [generate]);
+    let cancelled = false;
+
+    loadImage(imageUrl)
+      .then((img) => {
+        if (cancelled) return;
+        setLineArtUrl(makeLineArt(img));
+        setStatus("ready");
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        console.error("Line art failed:", error);
+        setStatus("error");
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [imageUrl, attempt]);
 
   function handleRetry() {
     setStatus("loading");
-    setErrorMessage("");
-    generate();
+    setAttempt((current) => current + 1);
   }
 
   return (
@@ -63,13 +53,14 @@ export default function ColoringSheet({ pokemonId, pokemonName }: Props) {
             <p className="mt-4 text-xl font-semibold">
               Drawing your {pokemonName} coloring page…
             </p>
-            <p className="mt-1 text-slate-600">This can take about 20 seconds.</p>
           </div>
         )}
 
         {status === "error" && (
           <div role="alert" className="text-center print:hidden">
-            <p className="text-xl font-semibold">{errorMessage}</p>
+            <p className="text-xl font-semibold">
+              Couldn't draw that one. Try again!
+            </p>
             <button
               type="button"
               onClick={handleRetry}
@@ -80,12 +71,12 @@ export default function ColoringSheet({ pokemonId, pokemonName }: Props) {
           </div>
         )}
 
-        {status === "ready" && imageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element -- full-resolution image needed for printing
+        {status === "ready" && lineArtUrl && (
+          // eslint-disable-next-line @next/next/no-img-element -- data URL from canvas, not optimizable
           <img
-            src={imageUrl}
+            src={lineArtUrl}
             alt={`Coloring page of ${pokemonName}`}
-            className="max-h-full max-w-full object-contain print:mx-auto print:h-[9.5in] print:max-h-none print:w-[7.5in] print:max-w-none"
+            className="max-h-full max-w-full object-contain print:mx-auto print:block print:h-auto print:max-h-[7in] print:w-[7in] print:max-w-full"
           />
         )}
       </div>
@@ -93,7 +84,14 @@ export default function ColoringSheet({ pokemonId, pokemonName }: Props) {
       {status === "ready" && (
         <button
           type="button"
-          onClick={() => window.print()}
+          onClick={() => {
+            if (!lineArtUrl) return;
+            printSheet({
+              colorGuideUrl: imageUrl,
+              lineArtUrl,
+              title: `${pokemonName} coloring page`,
+            });
+          }}
           className="mt-4 w-full rounded-full bg-green-600 px-6 py-4 text-2xl font-bold text-white hover:bg-green-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-300 print:hidden"
         >
           🖨️ Print my coloring page

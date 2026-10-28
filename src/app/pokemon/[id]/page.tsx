@@ -38,19 +38,19 @@ export default async function PokemonPage({ params }: Props) {
       <h1 className="mt-4 text-3xl font-extrabold print:hidden">{name}</h1>
 
       <div className="mt-6 grid gap-8 md:grid-cols-[1fr_2fr] print:mt-0 print:block">
-        <aside className="print:hidden">
-          <h2 className="text-lg font-semibold">Color guide</h2>
+                <aside className="print:mb-[0.25in]">
+          <h2 className="text-lg font-semibold print:hidden">Color guide</h2>
           <Image
             src={pokemon.imageUrl}
             alt={`${name} in full color`}
             width={300}
             height={300}
             sizes="(min-width: 768px) 300px, 100vw"
-            className="mt-2 w-full rounded-3xl border-2 border-slate-200 bg-white p-4"
+            className="mt-2 w-full rounded-3xl border-2 border-slate-200 bg-white p-4 print:mx-auto print:mt-0 print:block print:w-[2.5in] print:rounded-none print:border-0 print:p-0"
           />
         </aside>
 
-        <ColoringSheet pokemonId={pokemon.id} pokemonName={name} />
+        <ColoringSheet imageUrl={pokemon.imageUrl} pokemonName={name} />
       </div>
     </main>
   );
