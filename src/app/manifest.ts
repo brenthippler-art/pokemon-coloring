@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Pokémon Coloring Pages",
+    name: SITE_NAME,
     short_name: "Coloring",
-    description: "Pick a Pokémon and print a coloring page.",
+    description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
     background_color: "#dfe5ff",
