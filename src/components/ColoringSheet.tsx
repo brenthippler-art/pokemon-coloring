@@ -18,31 +18,36 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
   const [attempt, setAttempt] = useState(0);
   const [errorDetail, setErrorDetail] = useState<string>("");
 
+  const src = imageUrl.replace(
+    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites",
+    "/sprites",
+  );
+
   useEffect(() => {
     let cancelled = false;
 
-    loadImage(imageUrl)
+    loadImage(src)
       .then((img) => {
         if (cancelled) return;
         setLineArtUrl(makeLineArt(img));
         setStatus("ready");
       })
       .catch((error) => {
-  if (cancelled) return;
-  console.error("Line art failed:", error);
-  const e = error as Error;
-  setErrorDetail(
-    e instanceof Error
-      ? `${e.name}: ${e.message}\n${(e.stack ?? "").split("\n").slice(0, 3).join("\n")}`
-      : `Non-Error thrown: ${String(error)}`
-  );
-  setStatus("error");
-});
+        if (cancelled) return;
+        console.error("Line art failed:", error);
+        const e = error as Error;
+        setErrorDetail(
+          e instanceof Error
+            ? `${e.name}: ${e.message}\n${(e.stack ?? "").split("\n").slice(0, 3).join("\n")}`
+            : `Non-Error thrown: ${String(error)}`,
+        );
+        setStatus("error");
+      });
 
     return () => {
       cancelled = true;
     };
-  }, [imageUrl, attempt]);
+  }, [src, attempt]);
 
   function handleRetry() {
     setStatus("loading");
@@ -65,26 +70,26 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
         )}
 
         {status === "error" && (
-  <div role="alert" className="text-center">
-    <p className="text-xl font-semibold">
-      Couldn't draw that one. Try again!
-    </p>
-    <pre className="mt-3 whitespace-pre-wrap break-words text-left text-xs text-red-700">
-      {errorDetail}
-      {"\n"}URL: {imageUrl}
-      {"\n"}UA: {navigator.userAgent}
-      {"\n"}OffscreenCanvas: {typeof OffscreenCanvas}
-      {"\n"}createImageBitmap: {typeof createImageBitmap}
-    </pre>
-    <button
-      type="button"
-      onClick={handleRetry}
-      className="mt-4 rounded-full bg-brand-blue px-6 py-3 text-lg font-semibold text-white hover:bg-brand-navy focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow"
-    >
-      Try again
-    </button>
-  </div>
-)}
+          <div role="alert" className="text-center">
+            <p className="text-xl font-semibold">
+              Couldn't draw that one. Try again!
+            </p>
+            <pre className="mt-3 whitespace-pre-wrap break-words text-left text-xs text-red-700">
+              {errorDetail}
+              {"\n"}URL: {src}
+              {"\n"}UA: {navigator.userAgent}
+              {"\n"}OffscreenCanvas: {typeof OffscreenCanvas}
+              {"\n"}createImageBitmap: {typeof createImageBitmap}
+            </pre>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="mt-4 rounded-full bg-brand-blue px-6 py-3 text-lg font-semibold text-white hover:bg-brand-navy focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow"
+            >
+              Try again
+            </button>
+          </div>
+        )}
 
         {status === "ready" && lineArtUrl && (
           // eslint-disable-next-line @next/next/no-img-element -- data URL from canvas, not optimizable
@@ -102,7 +107,7 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
           onClick={() => {
             if (!lineArtUrl) return;
             printSheet({
-              colorGuideUrl: imageUrl,
+              colorGuideUrl: new URL(src, window.location.origin).href,
               lineArtUrl,
               title: `${pokemonName} coloring page`,
               name: pokemonName,
