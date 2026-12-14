@@ -55,8 +55,8 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
   }
 
   return (
-    <div>
-      <div className="flex aspect-[8.5/11] w-full items-center justify-center rounded-3xl border-2 border-slate-200 bg-white p-6">
+    <div className="print:order-1 print:flex print:min-h-0 print:flex-1 print:flex-col">
+      <div className="flex aspect-[8.5/11] w-full items-center justify-center rounded-3xl border-2 border-slate-200 bg-white p-6 print:aspect-auto print:min-h-0 print:flex-1 print:border-0 print:p-0">
         {status === "loading" && (
           <div role="status" className="text-center">
             <div
@@ -114,7 +114,7 @@ export default function ColoringSheet({ imageUrl, pokemonName, types }: Props) {
               types,
             });
           }}
-          className="mt-4 w-full rounded-full bg-brand-red px-6 py-4 text-2xl font-bold text-white shadow-md hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow"
+          className="mt-4 w-full rounded-full bg-brand-red px-6 py-4 text-2xl font-bold text-white shadow-md hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow print:hidden"
         >
           🖨️ Print my coloring page
         </button>
